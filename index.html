@@ -17,7 +17,11 @@
   --line: #d9cebc;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 html { scroll-behavior: smooth; }
 
@@ -133,7 +137,9 @@ h2 {
   gap: 30px;
 }
 
-.chapter:last-child { border-bottom: 1px solid var(--line); }
+.chapter:last-child {
+  border-bottom: 1px solid var(--line);
+}
 
 .chapter-number {
   color: var(--accent);
@@ -177,17 +183,59 @@ h2 {
   color: var(--muted);
 }
 
+.exam-section {
+  background: #f0e9dd;
+}
+
+.exam-intro {
+  max-width: 660px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 2;
+}
+
+.exam-card {
+  background: #e5dbcb;
+  padding: 32px;
+  margin-top: 35px;
+}
+
+.breath-step {
+  padding: 20px 0;
+  border-bottom: 1px solid #cfc1ae;
+}
+
+.breath-step:last-child {
+  border-bottom: none;
+}
+
+.breath-step h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 500;
+  margin-bottom: 9px;
+}
+
+.breath-step p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
 .final {
   text-align: center;
   padding-top: 130px;
   padding-bottom: 130px;
 }
 
-.final h2 { max-width: 720px; margin: 0 auto 25px; }
+.final h2 {
+  max-width: 720px;
+  margin: 0 auto 25px;
+}
 
 .final p {
   color: var(--muted);
-  max-width: 570px;
+  max-width: 590px;
   margin: auto;
   font-size: 15px;
   line-height: 2;
@@ -247,7 +295,10 @@ footer {
     gap: 15px;
     padding: 35px 0;
   }
+
   section { padding: 75px 23px; }
+
+  .exam-card { padding: 22px; }
 }
 </style>
 </head>
@@ -259,23 +310,31 @@ footer {
 <header class="hero">
   <div class="hero-content">
     <div class="eyebrow">A little reminder · 21 December</div>
+
     <h1>Look how far<br><em>you've come.</em></h1>
+
     <p>
-      A small collection of moments, challenges, unfamiliar beginnings
-      and all the growth that deserves to be acknowledged.
+      A small collection of moments, challenges,
+      unfamiliar beginnings and all the growth
+      that deserves to be acknowledged.
     </p>
   </div>
+
   <div class="scroll">Scroll to begin ↓</div>
 </header>
 
 <section>
   <div class="container reveal">
     <div class="kicker">Before we begin</div>
+
     <h2>Not every chapter was easy.</h2>
+
     <p class="intro">
       Some phases were exciting. Some were confusing.
-      Some tested your patience, your confidence and your ability
-      to keep going when things didn't turn out as expected.
+      Some tested your patience, your confidence and your
+      ability to keep going when things didn't turn out
+      as expected.
+
       But through all of it, you continued.
       And sometimes, that's an achievement worth remembering.
     </p>
@@ -284,18 +343,24 @@ footer {
 
 <section>
   <div class="container">
+
     <div class="kicker reveal">Your journey, chapter by chapter</div>
+
     <h2 class="reveal">The chapters that shaped you.</h2>
 
     <div class="chapter reveal">
       <div class="chapter-number">01 / THE PREPARATION</div>
+
       <div>
         <h3>The CUET chapter.</h3>
+
         <p>
           June–July. A period of preparation, expectations,
           pressure and uncertainty.
+
           You had an examination ahead of you and a future
           you were trying to figure out.
+
           You showed up, put in the effort and gave your CUET.
           Whatever the difficult days looked like,
           you made it through that chapter.
@@ -305,12 +370,15 @@ footer {
 
     <div class="chapter reveal">
       <div class="chapter-number">02 / A NEW BEGINNING</div>
+
       <div>
         <h3>You got into college.</h3>
+
         <p>
           And then came a completely new environment.
           New surroundings, new responsibilities,
           new people and a different routine.
+
           Getting into college was an important milestone.
           You had worked towards something, and now
           you were beginning to experience it.
@@ -320,12 +388,15 @@ footer {
 
     <div class="chapter reveal">
       <div class="chapter-number">03 / THE PG DAYS</div>
+
       <div>
         <h3>Not every new beginning feels welcoming.</h3>
+
         <p>
           Your first PG experiences weren't particularly pleasant.
           The interactions weren't always what you expected,
           and some friendships turned out to be disappointing.
+
           It wasn't the easiest environment to adjust to.
           But you didn't let those experiences define your entire
           college journey. You got through that phase, too.
@@ -335,14 +406,18 @@ footer {
 
     <div class="chapter reveal">
       <div class="chapter-number">04 / THE GROWTH</div>
+
       <div>
         <h3>Learning to choose yourself.</h3>
+
         <p>
           Somewhere along the way, you started learning
           more about yourself.
+
           About the people you want around you,
           the things you deserve to prioritise,
           and the importance of looking after your own well-being.
+
           You began paying more attention to your food,
           your routine and your health.
           Those little decisions matter more than they seem.
@@ -352,12 +427,15 @@ footer {
 
     <div class="chapter reveal">
       <div class="chapter-number">05 / RIGHT NOW</div>
+
       <div>
         <h3>Still growing. Still figuring things out.</h3>
+
         <p>
           You don't need to have everything figured out already.
           There will be better days, difficult days,
           unexpected changes and new opportunities.
+
           What matters is that you keep learning,
           keep looking after yourself and keep giving
           your own potential a chance.
@@ -370,33 +448,147 @@ footer {
 
 <section class="quote">
   <div class="container reveal">
+
     <div class="kicker">Something to remember</div>
+
     <blockquote>
       "You don't have to have everything figured out
       to be proud of how far you've come."
     </blockquote>
+
     <small>KEEP THAT IN MIND.</small>
+
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="container reveal">
+
+    <div class="kicker">A little something for your paper</div>
+
+    <h2>You've prepared. Now trust yourself.</h2>
+
+    <p class="exam-intro">
+      Before you leave for your paper, I want you to remember
+      something.
+
+      You've put in the effort. You've studied, prepared,
+      spent your time understanding things and getting
+      yourself ready for this day.
+
+      Don't let those last-minute nerves make you question
+      all the work you've already done.
+
+      You have done everything you could to prepare for
+      this paper. Now it's time to trust yourself
+      and your preparation.
+
+      Read every question carefully, take your time,
+      and attempt the paper with a calm mind.
+
+      I genuinely believe you're going to do brilliantly.
+      You're capable of acing this paper, and I want you
+      to walk into that examination hall believing that too.
+
+      <br><br>
+
+      <strong>Best of luck, Simran.</strong>
+      Give it your best. You've got this.
+    </p>
+
+  </div>
+</section>
+
+<section>
+  <div class="container reveal">
+
+    <div class="kicker">For the moments you feel anxious</div>
+
+    <h2>Let's slow things down.</h2>
+
+    <p class="intro">
+      I know you sometimes get short breaths before or
+      during your paper. So here's a breathing exercise
+      you can try before entering the examination hall,
+      or if you feel overwhelmed.
+    </p>
+
+    <div class="exam-card">
+
+      <div class="kicker">THE 4–7–8 BREATHING METHOD</div>
+
+      <div class="breath-step">
+        <h3>01 · Inhale — 4 seconds</h3>
+        <p>
+          Gently breathe in through your nose for 4 seconds.
+          Let your breathing be comfortable.
+        </p>
+      </div>
+
+      <div class="breath-step">
+        <h3>02 · Hold — 7 seconds</h3>
+        <p>
+          Hold your breath gently for 7 seconds,
+          only if it feels comfortable.
+        </p>
+      </div>
+
+      <div class="breath-step">
+        <h3>03 · Exhale — 8 seconds</h3>
+        <p>
+          Slowly breathe out through your mouth for
+          8 seconds. Relax your shoulders as you
+          release the breath.
+        </p>
+      </div>
+
+      <div class="breath-step">
+        <h3>Repeat gently.</h3>
+        <p>
+          Repeat for 3–4 cycles if comfortable.
+          If holding your breath makes you uncomfortable
+          or dizzy, stop and return to normal, gentle breathing.
+        </p>
+      </div>
+
+    </div>
+
+    <p class="intro" style="margin-top:30px;">
+      And remember, you don't have to rush through the paper.
+
+      One question at a time. One answer at a time.
+
+      Take a moment, settle yourself and continue.
+
+      Your preparation is with you. Trust it.
+    </p>
+
   </div>
 </section>
 
 <section class="final">
   <div class="container reveal">
+
     <div class="kicker">A note for you</div>
+
     <h2>Give yourself the credit you deserve.</h2>
+
     <p>
       For the examination you prepared for.
       For the college you got into.
       For the unfamiliar situations you navigated.
       For the disappointing experiences you moved past.
-      And for every small effort you make to take better care
-      of yourself.
+      And for every small effort you make to take better
+      care of yourself.
 
       <br><br>
+
       Keep eating well. Keep looking after yourself.
       Buy yourself the good things, take your breaks,
       enjoy your achievements and don't be too hard on yourself.
 
       <br><br>
+
       There's still so much ahead of you.
       Take it one chapter at a time.
     </p>
@@ -404,14 +596,28 @@ footer {
     <button onclick="showNote()">ONE LAST THING ↓</button>
 
     <div class="hidden-message" id="note">
-      <h3 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:500;margin-bottom:15px;">
+
+      <h3 style="font-family:'Playfair Display',serif;
+      font-size:28px;font-weight:500;margin-bottom:15px;">
         Be proud of yourself.
       </h3>
+
       You have handled more than you sometimes give yourself
-      credit for. Don't measure your progress only by the big
-      achievements. The small steps count, too.
+      credit for.
+
+      Don't measure your progress only by the big achievements.
+      The small steps count, too.
+
       Keep going at your own pace.
+
+      <br><br>
+
+      And for your paper: walk in with confidence.
+      You've prepared for this.
+      Now go show yourself what you can do.
+
     </div>
+
   </div>
 </section>
 
@@ -420,22 +626,40 @@ footer {
 </footer>
 
 <script>
+
 const observer = new IntersectionObserver((entries) => {
+
   entries.forEach(entry => {
+
     if (entry.isIntersecting) {
+
       entry.target.classList.add('visible');
+
       observer.unobserve(entry.target);
+
     }
+
   });
+
 }, { threshold: 0.12 });
 
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
 
 function showNote() {
+
   const note = document.getElementById('note');
+
   note.style.display = 'block';
-  note.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  note.scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+
 }
+
 </script>
 
 </body>
