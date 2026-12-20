@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -182,8 +181,7 @@ h2 {
   font-size: 10px;
   color: var(--muted);
 }
-
-.exam-section {
+  .exam-section {
   background: #f0e9dd;
 }
 
@@ -220,6 +218,179 @@ h2 {
   font-size: 14px;
   line-height: 1.9;
   color: var(--muted);
+}
+
+/* ANIMATED BREATHING EXERCISE */
+
+.breathing-room {
+  margin-top: 35px;
+  padding: 35px 20px;
+  background: #f5f0e7;
+  border: 1px solid #d9cebc;
+  text-align: center;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.breathing-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.breathing-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.lung-visual {
+  width: 100%;
+  max-width: 300px;
+  height: 245px;
+  margin: 15px auto 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lung-visual svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lung-left,
+.lung-right {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 3.5s ease-in-out;
+}
+
+.lung-left path,
+.lung-right path {
+  fill: #bd8878;
+  stroke: #93685c;
+  stroke-width: 2;
+}
+
+.lung-left {
+  transform: scale(1);
+}
+
+.lung-right {
+  transform: scale(1);
+}
+
+.breathing-room.inhale .lung-left {
+  transform: scale(1.13, 1.12);
+}
+
+.breathing-room.inhale .lung-right {
+  transform: scale(1.13, 1.12);
+}
+
+.breathing-room.hold .lung-left {
+  transform: scale(1.13, 1.12);
+}
+
+.breathing-room.hold .lung-right {
+  transform: scale(1.13, 1.12);
+}
+
+.breathing-room.exhale .lung-left {
+  transform: scale(.88, .91);
+}
+
+.breathing-room.exhale .lung-right {
+  transform: scale(.88, .91);
+}
+
+.lung-trachea {
+  fill: none;
+  stroke: #93685c;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.breath-status {
+  font-family: 'Playfair Display', serif;
+  font-size: 31px;
+  color: var(--ink);
+  margin-top: 5px;
+  min-height: 42px;
+}
+
+.breath-countdown {
+  font-size: 52px;
+  font-weight: 500;
+  color: var(--accent);
+  margin: 8px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.breath-round {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.breath-progress {
+  width: 100%;
+  max-width: 320px;
+  height: 4px;
+  background: #ded3c3;
+  margin: 0 auto 25px;
+  overflow: hidden;
+}
+
+.breath-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width .5s linear;
+}
+
+.breath-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.breath-buttons button {
+  border: 1px solid var(--accent);
+  background: transparent;
+  padding: 14px 25px;
+  font-family: inherit;
+  letter-spacing: 1px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: .3s;
+}
+
+.breath-buttons button:hover {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+
+.breath-buttons button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.breath-safety {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 420px;
+  margin: 22px auto 0;
 }
 
 .final {
@@ -299,6 +470,10 @@ footer {
   section { padding: 75px 23px; }
 
   .exam-card { padding: 22px; }
+
+  .breathing-room { padding: 28px 13px; }
+
+  .lung-visual { height: 220px; }
 }
 </style>
 </head>
@@ -322,7 +497,6 @@ footer {
 
   <div class="scroll">Scroll to begin ↓</div>
 </header>
-
 <section>
   <div class="container reveal">
     <div class="kicker">Before we begin</div>
@@ -498,7 +672,6 @@ footer {
 
   </div>
 </section>
-
 <section>
   <div class="container reveal">
 
@@ -511,6 +684,11 @@ footer {
       during your paper. So here's a breathing exercise
       you can try before entering the examination hall,
       or if you feel overwhelmed.
+
+      Let the lungs on the screen guide you.
+      Watch them expand as you breathe in,
+      stay expanded as you hold, and slowly contract
+      as you breathe out.
     </p>
 
     <div class="exam-card">
@@ -545,10 +723,114 @@ footer {
       <div class="breath-step">
         <h3>Repeat gently.</h3>
         <p>
-          Repeat for 3–4 cycles if comfortable.
-          If holding your breath makes you uncomfortable
-          or dizzy, stop and return to normal, gentle breathing.
+          The exercise will guide you through 3 rounds.
+          There is no need to rush.
         </p>
+      </div>
+
+      <div class="breathing-room" id="breathingRoom">
+
+        <div class="breathing-title">Breathe with me.</div>
+
+        <p class="breathing-description">
+          Follow the movement of the lungs.
+          Take it slowly. There's no hurry.
+        </p>
+
+        <div class="lung-visual">
+
+          <svg viewBox="0 0 300 260"
+               xmlns="http://www.w3.org/2000/svg"
+               role="img"
+               aria-label="Animated illustration of lungs breathing">
+
+            <!-- Left lung -->
+            <g class="lung-left">
+              <path d="
+                M143 91
+                C125 80 111 91 99 109
+                C83 134 72 164 78 190
+                C83 214 104 224 124 211
+                C140 201 145 176 145 150
+                L145 105
+                C145 99 145 94 143 91 Z
+              "/>
+            </g>
+
+            <!-- Right lung -->
+            <g class="lung-right">
+              <path d="
+                M157 91
+                C175 80 189 91 201 109
+                C217 134 228 164 222 190
+                C217 214 196 224 176 211
+                C160 201 155 176 155 150
+                L155 105
+                C155 99 155 94 157 91 Z
+              "/>
+            </g>
+
+            <!-- Windpipe and branches -->
+            <path class="lung-trachea"
+              d="
+                M150 36
+                L150 119
+                M150 119
+                C143 129 130 139 119 151
+                M150 119
+                C157 129 170 139 181 151
+              "
+            />
+
+            <!-- Small decorative details -->
+            <path d="M150 36 L150 24"
+              stroke="#93685c"
+              stroke-width="8"
+              stroke-linecap="round"/>
+
+          </svg>
+
+        </div>
+
+        <div class="breath-status" id="breathStatus">
+          Ready when you are.
+        </div>
+
+        <div class="breath-countdown" id="breathCountdown">
+          00
+        </div>
+
+        <div class="breath-round" id="breathRound">
+          3 ROUNDS · 4–7–8
+        </div>
+
+        <div class="breath-progress">
+          <div class="breath-progress-fill"
+               id="breathProgress"></div>
+        </div>
+
+        <div class="breath-buttons">
+
+          <button id="startBreathing"
+                  onclick="startBreathing()">
+            START BREATHING
+          </button>
+
+          <button id="stopBreathing"
+                  onclick="stopBreathing()"
+                  disabled>
+            STOP
+          </button>
+
+        </div>
+
+        <p class="breath-safety">
+          Only hold your breath if comfortable.
+          If you feel dizzy, uncomfortable or more anxious,
+          stop the exercise and breathe normally and gently.
+          You don't need to force any breath.
+        </p>
+
       </div>
 
     </div>
@@ -565,7 +847,6 @@ footer {
 
   </div>
 </section>
-
 <section class="final">
   <div class="container reveal">
 
@@ -627,6 +908,8 @@ footer {
 
 <script>
 
+/* SCROLL REVEAL */
+
 const observer = new IntersectionObserver((entries) => {
 
   entries.forEach(entry => {
@@ -647,6 +930,9 @@ document.querySelectorAll('.reveal').forEach(el => {
   observer.observe(el);
 });
 
+
+/* FINAL MESSAGE */
+
 function showNote() {
 
   const note = document.getElementById('note');
@@ -657,6 +943,188 @@ function showNote() {
     behavior: 'smooth',
     block: 'center'
   });
+
+}
+
+
+/* ANIMATED 4-7-8 BREATHING EXERCISE */
+
+const breathingRoom =
+  document.getElementById('breathingRoom');
+
+const breathStatus =
+  document.getElementById('breathStatus');
+
+const breathCountdown =
+  document.getElementById('breathCountdown');
+
+const breathRound =
+  document.getElementById('breathRound');
+
+const breathProgress =
+  document.getElementById('breathProgress');
+
+const startButton =
+  document.getElementById('startBreathing');
+
+const stopButton =
+  document.getElementById('stopBreathing');
+
+const breathingPhases = [
+  { name: 'Inhale gently', duration: 4, className: 'inhale' },
+  { name: 'Hold gently', duration: 7, className: 'hold' },
+  { name: 'Exhale slowly', duration: 8, className: 'exhale' }
+];
+
+let currentPhase = 0;
+let currentRound = 1;
+let secondsLeft = 4;
+let breathingInterval = null;
+let breathingRunning = false;
+
+const totalRounds = 3;
+const totalSeconds = 19 * totalRounds;
+
+
+/* UPDATE THE DISPLAY */
+
+function updateBreathingDisplay() {
+
+  const phase = breathingPhases[currentPhase];
+
+  breathStatus.textContent = phase.name;
+
+  breathCountdown.textContent =
+    String(secondsLeft).padStart(2, '0');
+
+  breathRound.textContent =
+    'ROUND ' + currentRound + ' OF ' + totalRounds;
+
+  breathingRoom.classList.remove(
+    'inhale',
+    'hold',
+    'exhale'
+  );
+
+  breathingRoom.classList.add(phase.className);
+
+  const completedSeconds =
+    ((currentRound - 1) * 19) +
+    breathingPhases
+      .slice(0, currentPhase)
+      .reduce((sum, item) => sum + item.duration, 0) +
+    (phase.duration - secondsLeft);
+
+  breathProgress.style.width =
+    ((completedSeconds / totalSeconds) * 100) + '%';
+}
+
+
+/* START THE EXERCISE */
+
+function startBreathing() {
+
+  if (breathingRunning) return;
+
+  breathingRunning = true;
+
+  currentPhase = 0;
+  currentRound = 1;
+  secondsLeft = 4;
+
+  startButton.disabled = true;
+  startButton.textContent = 'BREATHING...';
+
+  stopButton.disabled = false;
+
+  updateBreathingDisplay();
+
+  breathingInterval = setInterval(() => {
+
+    secondsLeft--;
+
+    if (secondsLeft <= 0) {
+
+      currentPhase++;
+
+      if (currentPhase >= breathingPhases.length) {
+
+        currentPhase = 0;
+        currentRound++;
+
+        if (currentRound > totalRounds) {
+
+          finishBreathing();
+          return;
+
+        }
+
+      }
+
+      secondsLeft =
+        breathingPhases[currentPhase].duration;
+
+    }
+
+    updateBreathingDisplay();
+
+  }, 1000);
+
+}
+
+
+/* STOP THE EXERCISE */
+
+function stopBreathing() {
+
+  clearInterval(breathingInterval);
+
+  breathingInterval = null;
+  breathingRunning = false;
+
+  breathingRoom.classList.remove(
+    'inhale',
+    'hold',
+    'exhale'
+  );
+
+  breathStatus.textContent = 'Take your time.';
+  breathCountdown.textContent = '00';
+  breathRound.textContent = 'EXERCISE PAUSED';
+
+  startButton.disabled = false;
+  startButton.textContent = 'START AGAIN';
+
+  stopButton.disabled = true;
+
+}
+
+
+/* FINISH ALL THREE ROUNDS */
+
+function finishBreathing() {
+
+  clearInterval(breathingInterval);
+
+  breathingInterval = null;
+  breathingRunning = false;
+
+  breathingRoom.classList.remove(
+    'inhale',
+    'hold',
+    'exhale'
+  );
+
+  breathStatus.textContent = 'Well done.';
+  breathCountdown.textContent = '✓';
+  breathRound.textContent = 'YOU COMPLETED ALL 3 ROUNDS';
+
+  breathProgress.style.width = '100%';
+
+  startButton.disabled = false;
+  startButton.textContent = 'DO IT AGAIN';
+
+  stopButton.disabled = true;
 
 }
 
